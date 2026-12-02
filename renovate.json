@@ -13,11 +13,19 @@
     },
     {
       "matchManagers": ["nodenv"],
-      "groupName": "nodenv dependencies"
+      "groupName": "nodenv dependencies",
+      "description": "Keep the development Node.js version aligned with the GitHub Actions runtime.",
+      "allowedVersions": ">=24 <25"
     },
     {
       "matchManagers": ["github-actions"],
       "groupName": "GitHub Actions dependencies"
+    },
+    {
+      "description": "Use type definitions for the Node.js runtime in action.yml.",
+      "matchManagers": ["npm"],
+      "matchPackageNames": ["@types/node"],
+      "allowedVersions": ">=24 <25"
     }
   ]
 }
