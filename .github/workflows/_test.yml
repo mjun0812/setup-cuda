@@ -53,7 +53,7 @@ jobs:
         shell: pwsh
         run: |
           Get-PSDrive C
-          Remove-Item -LiteralPath $env:ANDROID_HOME -Recurse -Force
+          Remove-Item -LiteralPath (Get-Item -LiteralPath $env:ANDROID_HOME).Target -Recurse -Force
           Get-PSDrive C
 
       - name: Checkout
