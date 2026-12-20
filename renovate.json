@@ -9,7 +9,8 @@
   "packageRules": [
     {
       "matchManagers": ["npm"],
-      "groupName": "npm dependencies"
+      "groupName": "npm dependencies",
+      "minimumReleaseAge": "1 day"
     },
     {
       "matchManagers": ["nodenv"],
