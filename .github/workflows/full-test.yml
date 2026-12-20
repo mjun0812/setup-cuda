@@ -37,6 +37,14 @@ jobs:
           - local
           - auto
         exclude:
+          # Ubuntu 26.04 lacks libxml2.so.2 for CUDA 11.0 and 12.0, and the
+          # 13.0 runfile also fails there. Keep testing these on 22.04 and 24.04.
+          - os: ubuntu-latest
+            version: '11.0'
+          - os: ubuntu-latest
+            version: '12.0'
+          - os: ubuntu-latest
+            version: '13.0'
           # CUDA 10.x is not supported on ARM architecture
           - os: ubuntu-24.04-arm
             version: '10.0'

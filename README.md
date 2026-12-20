@@ -23,6 +23,8 @@ Set up a specific version of NVIDIA CUDA in GitHub Actions.
 - **Linux**: ubuntu-latest, ubuntu-24.04, ubuntu-22.04, ubuntu-24.04-arm, ubuntu-22.04-arm, fedora, almalinux, manylinux_2_28_x86_64
 - **Windows**: windows-latest, windows-2025, windows-2022
 
+For CUDA 11.0, 12.0, or 13.0 on Linux x86_64, use `runs-on: ubuntu-24.04` or `ubuntu-22.04`. The installers for these versions fail on Ubuntu 26.04 (`ubuntu-latest`).
+
 ## Quick Start
 
 ```yaml
