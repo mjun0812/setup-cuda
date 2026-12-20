@@ -48,6 +48,14 @@ jobs:
           echo "-------"
           df -h
 
+      - name: Free disk space for the Windows network installer
+        if: runner.os == 'Windows' && inputs.version == 'latest' && inputs.method != 'local'
+        shell: pwsh
+        run: |
+          Get-PSDrive C
+          Remove-Item -LiteralPath (Get-Item -LiteralPath $env:ANDROID_HOME).Target -Recurse -Force
+          Get-PSDrive C
+
       - name: Checkout
         uses: actions/checkout@v7
 
